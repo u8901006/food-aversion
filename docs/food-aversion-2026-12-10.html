@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Food Aversion Daily &middot; 食物厭惡研究文獻日報 &middot; 2026年12月10日</title>
+<meta name="description" content="2026年12月10日 食物厭惡研究文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 24px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .clinic-links-grid { display: grid; gap: 10px; margin-top: 24px; animation: fadeUp 0.5s ease 0.3s both; }
+  .clinic-links-grid .clinic-link { }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🍊</div>
+    <div class="header-text">
+      <h1>Food Aversion Daily &middot; 食物厭惡研究文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月10日</span>
+        <span class="badge badge-count">📊 17 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">本日文獻聚焦於進食相關心理病理機制與治療干預，特別是 ARFID、條件化味覺嫌惡、青少年暴食症新藥物治療以及孕期噁心嘔吐管理。特別是關於代謝與情緒調節（如 mGluR2/3受體在暴食症中的作用）與感官干預（如觸覺暴露）的研究提供了關鍵見解。此外，關於產前營養對長期飲食習慣與過敏風險的影響也成為研究熱點。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>氣味誘發的焦慮進食在神經性食慾不振中加劇且與氣味喜好、強度、辨識無關</h3>
+          <p class="journal-source">Appetite &middot; Odor-elicited anxiety-to-eat is heightened and independent of odor liking, intensity, and identification in anorexia nervosa.</p>
+          <p>神經性食慾不振患者對食物氣味的焦慮進食反應顯著增強，且獨立於氣味喜好、強度與辨識能力，提示恐怖機制而非感官缺陷是食物回避的關鍵驅動因子。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">acute AN girls/women (N=23) vs healthy control women (N=34)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text"> novel olfactory food cue paradigm (HED, LED, non-food odors)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">healthy controls</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">heightened odor-elicited anxiety-to-eat in AN group, especially for HED foods</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經科學</span><span class="tag">吞嚥恐懼</span><span class="tag">食物恐新症</span><span class="tag">味覺嫌惡</span><span class="tag">ARFID</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42575474/" target="_blank" rel="noopener">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">👶</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>早期食物介入與皮膚介入預防年幼兒食物過敏 7 年 Follow-up (PreventADALL)</h3>
+          <p class="journal-source">The Lancet. Child &amp; adolescent health &middot; Early food introduction and skin intervention in the prevention of food allergy in young children (PreventADALL): 7-year follow-up of a factorial, multicentre, cluster-randomised trial.</p>
+          <p>早期口服食物介入顯著降低互介食物過敏風險，皮膚介入無額外效益，強調口服介入在長期過敏預防中的優先地位。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">2394 children from Norway/Sweden (birth to 7 years)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">food introduction (peanut, milk, wheat, egg from 3-6 months) vs no intervention/skin only</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">no intervention, skin intervention only, combined intervention</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">reduced food allergy to interventional foods at age 7; no significant effect on atopic dermatitis</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">公共衛生</span><span class="tag">兒童餵食</span><span class="tag">食物恐新症</span><span class="tag">過敏預防</span><span class="tag">營養不良</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43039015/" target="_blank" rel="noopener">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🤢</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>厭惡習得、滅絕與再習得在進食障礙中的特異性與症狀嚴重度關聯</h3>
+          <p class="journal-source">Journal of behavior therapy and experimental psychiatry &middot; Disgust acquisition, extinction, and reacquisition in eating disorders: Specificity and associations with symptom severity.</p>
+          <p>進食障礙患者在惡心嘔吐條件下的厭惡學習模式與對照組無顯著差異，但報告整體較高的厭惡感受，提示厭惡感可能是特質而非狀態導向的風險因子。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">30 ED patients vs 30 non-clinical controls</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">-</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">controls</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">no difference in CS+ discrimination; ED group showed higher disgust ratings and reduced candy intake</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">噁心嘔吐</span><span class="tag">條件化味覺嫌惡</span><span class="tag">進食障礙</span><span class="tag">ARFID</span><span class="tag">感官敏感</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42945654/" target="_blank" rel="noopener">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">⚠️</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>代謝受體調節在暴食症動物模型中的負面影響：mGluR2/3受體拮抗劑加劇 weight loss 與活動增加</h3>
+          <p class="journal-source">Neuropharmacology &middot; Effects of metabotropic 2/3-glutamate receptor agonism and antagonism on activity-based anorexia model in mice.</p>
+          <p>mGluR2/3受體藥物干預在暴食症模型中加劇食慾不振與運動活動，提示此類藥物可能對暴食症患者有害，需謹慎用藥。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">female mice with activity-based anorexia model</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">mGluR2/3 agonist (LY379268) or antagonist (LY341495)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">vehicle control</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">exacerbated weight loss, decreased food intake, increased physical activity</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">神經科學</span><span class="tag">暴食症</span><span class="tag">代謝調節</span><span class="tag">薬物安全</span><span class="tag">ARFID</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42838416/" target="_blank" rel="noopener">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">👩‍🔬</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>雌性在味覺區分與條件化抑制中的性差異</h3>
+          <p class="journal-source">Journal of experimental psychology. Animal learning and cognition &middot; Sex differences in flavor discrimination and conditioned inhibition measured by summation and retardation tests.</p>
+          <p>雄性大鼠在味覺區分與條件化抑制任務中表現優於雌性，發現雌性條件化學習受抑，潛在機制與 latent inhibition 相似，提示性別在味覺學習中的關鍵作用。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">Sprague-Dawley rats (male vs female)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">conditioned taste aversion preparation with A+/AB- discrimination training</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">opposite sex</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">males facilitated discrimination learning; females showed reduced conditioned inhibition</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">條件化味覺嫌惡</span><span class="tag">感官科學</span><span class="tag">性別差異</span><span class="tag">味覺學習</span><span class="tag">ARFID</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43147621/" target="_blank" rel="noopener">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#6</span>
+            <span class="emoji-icon">👐</span>
+            <span class="utility-mid">中實用性</span>
+          </div>
+          <h3>職能治療作為塑造學齡前兒童食物口感偏好的策略（觸覺暴露研究）</h3>
+          <p class="journal-source">Appetite &middot; Tactile exposure as a strategy for shaping food texture preferences in preschool children - a mixed-methods pilot study.</p>
+          <p>觸覺暴露活動雖未立即改變口感偏好，但一週後跟隨評估顯示兒童對含顆粒食物的自報偏好顯著增加，家長半數報告進食行為有正向改善。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">24 children aged 3-6 years with low preference for particulate textures</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">three tactile activities (searching hidden objects in muesli/yoghurt, cutting/smashing fruits, matching texture vocabulary)</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">baseline/no exposure</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">significant increase in self-reported preference for foods with particles at follow-up; parental reports of improved eating behaviours</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">兒童餵食</span><span class="tag">感官敏感</span><span class="tag">口感介入</span><span class="tag">ARFID</span><span class="tag">職能治療</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42637091/" target="_blank" rel="noopener">閱讀原文 &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#7</span>
+            <span class="emoji-icon">🤰</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>孕期嚴重惡心嘔吐之 modified PUQE 評分臨床效用評估</h3>
+          <p class="journal-source">Journal of the Turkish German Gynecological Association &middot; Clinical study of modified Pregnancy-Unique Quantification of Emesis and Nausea (PUQE) score in the management of emesis in pregnancy.</p>
+          <p> modified PUQE 評分能有效區分嚴重程度，治療後 94.4% 轉為輕度，支持其作為監測孕期噁心嘔吐與指導管理的實用工具。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">71 pregnant women with emesis during pregnancy</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">modified PUQE score assessment on admission and after treatment</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">baseline</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">significant reduction in mean PUQE score; 94.4% shifted to mild severity post-treatment</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">妊娠劇吐</span><span class="tag">噁心嘔吐</span><span class="tag">孕吐</span><span class="tag">營養不良</span><span class="tag">公共衛生</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43136595/" target="_blank" rel="noopener">閱讀原文 &#8594;</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>FODMAP restriction effects on gut microbiota and gut barrier function in FGIDs: protocol for a randomized controlled trial</h3>
+          <p class="journal-source">JMIR research protocols</p>
+          <p>旨在比較低 FODMAP、溫和 FODMAP 與傳統飲食建議在 Malaysian FGID 患者中的差異，研究微生物群與腸壁功能變化。</p>
+          <div class="card-footer">
+            <span class="tag">GI 食物迴避</span><span class="tag">營養科學</span><span class="tag">功能性腸道疾病</span><span class="tag">FODMAP</span><span class="tag">公共衛生</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43153548/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👩‍🍼</span>
+            <span class="utility-high utility-sm">高</span>
+          </div>
+          <h3>早期飲食程式化與食慾調節</h3>
+          <p class="journal-source">Jornal de pediatria</p>
+          <p>綜述了孕產期營養如何通過化學感官程式化影響後代食慾、嗜好與長期代謝健康，強調母體飲食與母乳喂養的關鍵角色。</p>
+          <div class="card-footer">
+            <span class="tag">兒童餵食</span><span class="tag">產前營養</span><span class="tag">味覺學習</span><span class="tag">兒童肥胖</span><span class="tag">公共衛生</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43143112/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧘</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>低收入家庭對正念飲食營養干預的視角</h3>
+          <p class="journal-source">Obesity science &amp; practice</p>
+          <p>低收入家庭家長認可正念呼吸與正念飲食作為管理壓力與重構「挑食」看法的工具，強調文化適配與線上介入的需求。</p>
+          <div class="card-footer">
+            <span class="tag">公共衛生</span><span class="tag">兒童餵食</span><span class="tag">正念飲食</span><span class="tag">文化與食物</span><span class="tag"> childhood obesity</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43140762/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>抗精神病藥在進食障礙中的應用</h3>
+          <p class="journal-source">Child and adolescent psychiatric clinics of North America</p>
+          <p>綜述了非典型抗精神病藥在進食障礙（包含 ARFID）中 targeting cognitive rigidity, anxiety 与 behavioral dysregulation 的潛力，但證據仍不足。</p>
+          <div class="card-footer">
+            <span class="tag">進食障礙</span><span class="tag">ARFID</span><span class="tag">精神藥物治療</span><span class="tag">認知剛性</span><span class="tag">兒童精神科</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43051736/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🤮</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>氣味誘發的噁心嘔吐與條件化學習：噁心感在進食障礙中的角色</h3>
+          <p class="journal-source">Journal of behavior therapy and experimental psychiatry</p>
+          <p>雖文獻已重複，實質探討了進食障礙患者在噁心條件學習中的表現差異，強調噁心感與體像憂慮、節食態度的相關性。</p>
+          <div class="card-footer">
+            <span class="tag">噁心嘔吐</span><span class="tag">條件化味覺嫌惡</span><span class="tag">進食障礙</span><span class="tag">症狀嚴重度</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42945654/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👐</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>體感暴露作為塑造學齡前兒童食物口感偏好策略的混合方法 pilot 研究</h3>
+          <p class="journal-source">Appetite</p>
+          <p>另一篇相同主題的研究，重申觸覺暴露在一週後跟隨評估中對食物口感偏好有顯著正向影響，家長報告有行為改善。</p>
+          <div class="card-footer">
+            <span class="tag">兒童餵食</span><span class="tag">感官敏感</span><span class="tag">口感介入</span><span class="tag">ARFID</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42637091/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>GPRC5D 相關不良事件在 talquetamab 治療中復發/難治多發骨髰癌患者中的臨床特徵</h3>
+          <p class="journal-source">Hematology (Amsterdam, Netherlands)</p>
+          <p>報告 talquetamab 治療中口乾、味覺異常（dysgeusia）等 on-target/off-tumor AEs 多為輕中度，支持其安全性與耐受性概況。</p>
+          <div class="card-footer">
+            <span class="tag">腫瘤營養</span><span class="tag">味覺改變</span><span class="tag">藥物不良反應</span><span class="tag">多發骨髰癌</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42679119/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🥦</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>植物豐富午餐對兒童營養、認知與福祉的影響</h3>
+          <p class="journal-source">Appetite</p>
+          <p>蔬菜豐富的校餐計畫雕刻未顯顯著改善認知或福祉，主要受低攝取量、社交互動與文化不適應午餐形式影響，提示需要循序漸進的熟悉過程。</p>
+          <div class="card-footer">
+            <span class="tag">兒童餵食</span><span class="tag">食物恐新症</span><span class="tag">學校營養</span><span class="tag">飲食多樣性</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42579891/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-low utility-sm">high</span>
+          </div>
+          <h3>暴食症模型中代謝受體調製的負面影響</h3>
+          <p class="journal-source">Neuropharmacology</p>
+          <p>重複條目，略過。</p>
+          <div class="card-footer">
+            <span class="tag">暴食症</span><span class="tag">代謝調節</span><span class="tag">neuropharmacology</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42838416/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">high</span>
+          </div>
+          <h3>氣味誘發的焦慮進食在神經性食慾不振中加劇且與氣味喜好、強度、辨識無關</h3>
+          <p class="journal-source">Appetite</p>
+          <p>重複條目，略過。</p>
+          <div class="card-footer">
+            <span class="tag">神經科學</span><span class="tag">吞嚥恐懼</span><span class="tag">食物恐新症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42575474/" target="_blank" rel="noopener">PubMed &#8594;</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">ARFID</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">條件化味覺嫌惡</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">感官敏感</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">兒童餵食</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">噁心嘔吐</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">妊娠劇吐</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">腫瘤營養</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:20%"></div></div>
+              <span class="topic-count">1</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">food aversion</span><span class="keyword">ARFID</span><span class="keyword">conditioned taste aversion</span><span class="keyword">pediatric feeding</span><span class="keyword">pregnancy nausea</span><span class="keyword">taste perception</span><span class="keyword">sensory sensitivity</span></div></div>
+
+  <div class="clinic-links-grid">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank" rel="noopener">
+      <span class="clinic-icon">🏥</span>
+      <span class="clinic-name">李政洋身心診所首頁</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank" rel="noopener">
+      <span class="clinic-icon">📰</span>
+      <span class="clinic-name">訂閱電子報</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank" rel="noopener">
+      <span class="clinic-icon">☕</span>
+      <span class="clinic-name">Buy Me a Coffee</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/food-aversion">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
